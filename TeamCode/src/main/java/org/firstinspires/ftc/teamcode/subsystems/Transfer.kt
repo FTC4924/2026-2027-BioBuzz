@@ -13,8 +13,8 @@ class Transfer(hardwareMap: HardwareMap) {
      * know the position of the scoringArm
      */
     enum class TransferPosition(val positionL: Double,val positionR: Double) {
-        Up(0.10, 0.30),
-        Down(0.30, 0.10),
+        Up(0.10, 0.40),
+        Down(0.40, 0.10),
         Manual(-1.0,-1.0)
     }
 
@@ -50,8 +50,8 @@ class Transfer(hardwareMap: HardwareMap) {
         override fun run(packet: TelemetryPacket): Boolean {
             if (!initialized) {
                 transferPosition = TransferPosition.Manual // keep track of what state we are in
-                transferL.position = (leftTrig * delta) + TransferPosition.Down.positionR
-                transferR.position = -(rightTrig * delta) + TransferPosition.Down.positionL
+                transferL.position = -(leftTrig * delta) + TransferPosition.Down.positionR
+                transferR.position = (rightTrig * delta) + TransferPosition.Down.positionL
                 initialized = true
             }
             return false

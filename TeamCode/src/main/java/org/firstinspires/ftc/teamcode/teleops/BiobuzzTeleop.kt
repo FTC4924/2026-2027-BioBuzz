@@ -151,20 +151,20 @@ class BiobuzzTeleop : OpMode() {
             runningActions.add(collection.stop())
         }
 
-        /*if (g1.dpadRight.justPressed()) {
+        if (g1.dpadRight.justPressed()) {
             runningActions.add(pin.Locked())
         }
         if (g1.dpadLeft.justPressed()) {
             runningActions.add(pin.Shoot())
-        }*/
+        }
 
         if (g2.b.justPressed()) { // pin will shoot, catapult will unwind, then pin will re-lock
             runningActions.add(             //The function on g2.b is untested as of 11/17
                 SequentialAction(
                     pin.Shoot(),
-                    SleepAction(1.0),
+                    SleepAction(2.5),
                     catapult.Release(),
-                    SleepAction(2.0),
+                    SleepAction(1.0),
                     pin.Locked(),
 
                     )
@@ -196,6 +196,10 @@ class BiobuzzTeleop : OpMode() {
         if (g2.leftStickY.isActive()) {
             runningActions.add(catapult.manual(g2.leftStickY.component * deltaTime))
             // The "deltaTime" is needed above to stop the motor after you let go of triggers
+        }
+
+        if (g2.leftStickButton.justPressed()) {
+            runningActions.add(catapult.Release())
         }
 
         if (g2.leftTrigger.isActive() or g2.rightTrigger.isActive()){
