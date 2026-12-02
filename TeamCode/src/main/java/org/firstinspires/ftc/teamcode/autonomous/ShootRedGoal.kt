@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter
 import org.firstinspires.ftc.teamcode.teleops.PandaTelemetryPacket
 
 
-@Autonomous
+//@Autonomous
 class ShootRedGoal : OpMode() {
 
     val beginPose = Pose2d (-50.0,51.0,Math.toRadians(-60.0))

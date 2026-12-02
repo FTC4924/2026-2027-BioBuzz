@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.LocationShare
 import org.firstinspires.ftc.teamcode.roadrunner.IHDrive
 
 
-@Autonomous
+//@Autonomous
 class LeaveRedWall : OpMode() {
     lateinit var drive: IHDrive
     val beginPose = Pose2d(61.0, -15.0, -Math.PI / 2) // was x = 30.5, y = 66

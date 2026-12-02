@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter
 import org.firstinspires.ftc.teamcode.teleops.PandaTelemetryPacket
 
 
-@Autonomous
+//@Autonomous
 class ShootRedWall : OpMode() {
 
     val beginPose = Pose2d(63.0, 15.0, Math.PI) // was x = 30.5, y = 66

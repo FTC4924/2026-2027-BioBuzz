@@ -35,8 +35,8 @@ class Collection(hardwareMap: HardwareMap) {
         override fun run(packet: TelemetryPacket): Boolean {
             if (!initialized) {     //! means not
                 collectionPower = state.power
-                collectServoLeft.power = collectionPower
-                collectServoRight.power = -collectionPower
+                collectServoLeft.power = -collectionPower
+                collectServoRight.power = collectionPower
 
                 if (!justServos) collectMotor.power = collectionPower
 

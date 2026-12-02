@@ -158,7 +158,7 @@ class BiobuzzTeleop : OpMode() {
             runningActions.add(pin.Shoot())
         }
 
-        if (g2.b.justPressed()) { // pin will shoot, catapult will unwind, then pin will re-lock
+            if (g2.b.justPressed()) { // pin will shoot, catapult will unwind, then pin will re-lock
             runningActions.add(             //The function on g2.b is untested as of 11/17
                 SequentialAction(
                     pin.Shoot(),
@@ -171,25 +171,40 @@ class BiobuzzTeleop : OpMode() {
             )
         }
 
-        if (g2.rightBumper.isHeld()) {
+       /* if (g2.rightBumper.isHeld()) {
             runningActions.add(transfer.loadBucket())
         }
         if (g2.rightBumper.justReleased()) {
             runningActions.add(transfer.readyToCollect())
+        */
+
+        if (g2.rightBumper.justPressed()){
+            if (transfer.transferPosition == Transfer.TransferPosition.Down) {
+                runningActions.add(transfer.loadBucket())
+            }
+        else if(transfer.transferPosition == Transfer.TransferPosition.Manual) {
+            runningActions.add(transfer.loadBucket())
+            }
+        else (runningActions.add(transfer.readyToCollect()))
         }
 
         if (g2.dpadDown.justPressed()) {
-            runningActions.add(catapult.Light())
+            if (pin.pinPosition == Pin.PinPosition.Shoot) runningActions.add(pin.Locked())
+            else runningActions.add(catapult.Light())
         }
         if (g2.dpadRight.justPressed()) {
-            runningActions.add(catapult.Medium())
+            if (pin.pinPosition == Pin.PinPosition.Shoot) runningActions.add(pin.Locked())
+            else runningActions.add(catapult.Medium())
         }
         if (g2.dpadUp.justPressed()) {
-            runningActions.add(catapult.Heavy())
+            if (pin.pinPosition == Pin.PinPosition.Shoot) runningActions.add(pin.Locked())
+            else runningActions.add(catapult.Heavy())
         }
         if (g2.dpadLeft.justPressed()) {
-            runningActions.add(catapult.SuperUltraPower())
+            if (pin.pinPosition == Pin.PinPosition.Shoot) runningActions.add(pin.Locked())
+            else runningActions.add(catapult.SuperUltraPower())
         }
+        if (g2.x.justPressed()) catapult.set0()
         /*if (g2.b.justPressed()) {
             runningActions.add(catapult.Release())
         } */

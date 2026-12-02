@@ -10,6 +10,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit
 
 class Catapult(hardwareMap: HardwareMap) {
 
+    private var spoolOffset: Double = 0.0 //rotations
+
     /**
      * @param position the position of the scoringArm in that state, -1 means we don't currently
      * know the position of the scoringArm
@@ -17,10 +19,10 @@ class Catapult(hardwareMap: HardwareMap) {
     enum class SpoolState(val position: Double) {
         //Number is in Rotations. Not degrees or ticks
         Released(0.0),
-        Light(3.5),
-        Medium(4.0),//Previous tested amount for 1 pollen and 1 nectar
-        Heavy(4.5),
-        SuperUltraPower (5.0),
+        Light(3.75),
+        Medium(4.25),//Previous tested amount for 1 pollen and 1 nectar
+        Heavy(4.75),
+        SuperUltraPower (5.25),
         Manual(-1.0)
     }
 
@@ -56,7 +58,7 @@ class Catapult(hardwareMap: HardwareMap) {
         @Suppress("PARAMETER_NAME_CHANGED_ON_OVERRIDE")
         override fun run(packet: TelemetryPacket): Boolean {
             if (!initialized) {
-                targetPosition = state.position * TPR
+                targetPosition = (state.position + spoolOffset) * TPR
                 spool.targetPosition = targetPosition.toInt()
                 spoolState = state
                 initialized = true
@@ -94,6 +96,9 @@ class Catapult(hardwareMap: HardwareMap) {
     fun Release(): Action = SetState(SpoolState.Released)
     fun SuperUltraPower(): Action = SetState(SpoolState.SuperUltraPower)
     fun manual(input: Double): Action = Manual(input)
+    fun set0() {
+        spoolOffset = (spool.currentPosition / TPR).toDouble()
+    }
 
 }
 
