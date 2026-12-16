@@ -8,31 +8,57 @@ import com.qualcomm.robotcore.hardware.DigitalChannel
 
 class Light(hardwareMap: HardwareMap) {
 
-    init {
-        // Below has to be in init for some reason
-        val limitSwitch = hardwareMap.get(DigitalChannel::class.java, "switch")
-        limitSwitch.setMode(DigitalChannel.Mode.INPUT)
-    }
+    val pinChecker: PinChecker = PinChecker(hardwareMap)
 
+    private val hardwareMap: HardwareMap = hardwareMap
     /**
      * @param position the position of the scoringArm in that state, -1 means we don't currently
      * know the position of the scoringArm
      */
     enum class LightPosition(val position: Double) {
-        //WARNING!!!! PLEASE When using actuonix linear servos minum is o.25 and max is .75 NOT 0 and 1
-        Green(0.50),
-        Red(0.20),
-        Yellow( 0.40)
-
+        Green(0.515),
+        Red(0.28),
+        Yellow( 0.36)
     }
 
+     class PinChecker(hardwareMap: HardwareMap){
+         val limitSwitch = hardwareMap.get(DigitalChannel::class.java, "switch")
+
+         init {
+             limitSwitch.setMode(DigitalChannel.Mode.INPUT)
+         }
+
+         enum class PinCheckerState() {
+             JustPressed,
+             Held,
+             JustReleased,
+             UnHeld
+         }
+
+         var state = PinCheckerState.UnHeld
+
+         fun update() {
+             if (!limitSwitch.state) {
+                 if (state == PinCheckerState.UnHeld) state = PinCheckerState.JustPressed
+                 else if (state == PinCheckerState.JustPressed) state = PinCheckerState.Held
+             } else {
+                 if (state == PinCheckerState.Held) state = PinCheckerState.JustReleased
+                 else if (state == PinCheckerState.JustReleased) state = PinCheckerState.UnHeld
+             }
+         }
+
+         var isHeld: Boolean = false
+
+    }
 
     var lightPosition = LightPosition.Green        // keeps track of our state. Start in locked!
 
     // initialize our servo, pin, and map it from the hardware file
     private val light = hardwareMap.get(Servo::class.java, "light")
 
-
+    init {
+        light.position = 0.0
+    }
 
     //Whenever we are moving the pin, we use this class to set the state
     inner class SetState(private val state: LightPosition) : Action {

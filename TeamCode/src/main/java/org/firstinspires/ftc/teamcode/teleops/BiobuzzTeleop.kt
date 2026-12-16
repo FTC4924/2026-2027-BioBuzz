@@ -18,6 +18,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Transfer
 import org.firstinspires.ftc.teamcode.subsystems.Catapult
 import com.acmerobotics.roadrunner.SequentialAction
 import com.acmerobotics.roadrunner.SleepAction
+import org.firstinspires.ftc.teamcode.subsystems.Light
 import kotlin.math.PI
 
 @TeleOp
@@ -30,6 +31,8 @@ class BiobuzzTeleop : OpMode() {
     private lateinit var pin: Pin
     private lateinit var transfer: Transfer
     private lateinit var catapult: Catapult
+    private lateinit var light: Light
+    private lateinit var limitSwitch: Light.PinChecker
 
     private var headingOffset: Double = 0.0
     private val dash: FtcDashboard = FtcDashboard.getInstance()
@@ -46,6 +49,8 @@ class BiobuzzTeleop : OpMode() {
         pin = Pin(hardwareMap)
         transfer = Transfer(hardwareMap)
         catapult = Catapult(hardwareMap)
+        light = Light(hardwareMap)
+        limitSwitch = Light.PinChecker(hardwareMap)
         lastHeading = drive.localizer.pose.heading
     }
 
