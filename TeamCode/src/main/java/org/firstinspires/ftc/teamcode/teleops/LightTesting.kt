@@ -1,0 +1,84 @@
+package org.firstinspires.ftc.teamcode.teleops
+
+import com.acmerobotics.roadrunner.Action
+import com.qualcomm.robotcore.eventloop.opmode.OpMode
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp
+import org.firstinspires.ftc.teamcode.roadrunner.MecanumDrive
+import org.firstinspires.ftc.teamcode.subsystems.Light
+import org.firstinspires.ftc.teamcode.subsystems.Pin
+
+@TeleOp
+class LightTesting : OpMode() {
+    private lateinit var drive: MecanumDrive
+    private lateinit var g1: PandaGamepad
+    private lateinit var g2: PandaGamepad
+    private lateinit var pin: Pin
+    private lateinit var light: Light
+    private lateinit var pinChecker: Light.PinChecker
+    private var runningActions: MutableList<Action> = ArrayList()
+    private var lastTime: Double = 0.0
+
+    override fun init() {
+        g1 = PandaGamepad(gamepad1)
+        g2 = PandaGamepad(gamepad2)
+        pin = Pin(hardwareMap)
+        light = Light(hardwareMap)
+        pinChecker = Light.PinChecker(hardwareMap)
+    }
+
+    override fun start() {
+        lastTime = runtime
+    }
+
+    fun getDeltaTime(): Double {
+        val newTime = runtime
+        val deltaTime: Double = newTime - lastTime
+        lastTime = newTime
+        return deltaTime
+    }
+
+    override fun loop() {
+
+        //update delta time
+        val deltaTime = getDeltaTime()
+
+        //update gamepad values
+        g1.update()
+        g2.update()
+
+        pinChecker.update()
+
+        //run and update actions
+        val packet = PandaTelemetryPacket(telemetry)
+
+        val newActions: MutableList<Action> = ArrayList()
+        for (action in runningActions) {
+            action.preview(packet.fieldOverlay())
+            //telemetry.addLine(action.toString())
+            if (action.run(packet)) {
+                newActions.add(action)
+            }
+        }
+        runningActions = newActions
+
+        telemetry.addData("seconds/loop", deltaTime)
+
+        if (g1.dpadRight.justPressed() && pinChecker.state != Light.PinChecker.PinCheckerState.Held) {
+            runningActions.add(pin.Locked())
+            runningActions.add(light.Yellow())
+        }
+
+        if (g1.dpadLeft.justPressed()) {
+            runningActions.add(pin.Shoot())
+            runningActions.add(light.Red())
+        }
+
+        if (pin.pinPosition == Pin.PinPosition.Locked && pinChecker.state == Light.PinChecker.PinCheckerState.JustPressed) {
+            runningActions.add(light.Green())
+        }
+
+        telemetry.addData("pinchecker state", pinChecker.state)
+        telemetry.addData("lightPosition", light.lightPosition)
+
+    }
+}
