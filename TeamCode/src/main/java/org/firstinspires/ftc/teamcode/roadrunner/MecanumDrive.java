@@ -63,16 +63,16 @@ public final class MecanumDrive {
         public RevHubOrientationOnRobot.UsbFacingDirection usbFacingDirection =
                 RevHubOrientationOnRobot.UsbFacingDirection.LEFT;
 
-        // drive model parameters   //Pulled from Decode on 10/27 (probably wrong)
-        public double inPerTick = 0.002;
-        public double lateralInPerTick = inPerTick;
-        public double trackWidthTicks = 7250;
-        //DON'T LEAVE above as 0s! Causes an error with field-centric (stops working after few seconds)
+        // drive model parameters   //Calibrated December 2026
+        public double inPerTick = 0.0017926941;
+        public double lateralInPerTick = inPerTick/0.45;//estimated value based off of ratio between someone else's inPerTick and lateralInPerTick;
+        public double trackWidthTicks = 7025.06620733473;
+        //DON'T leave anything above as 0! Causes an error with field-centric (stops working after few seconds)
 
-        // feedforward parameters (in tick units)   //Pulled from Decode on 10/27 (probably wrong)
-        public double kS = 1.2262;
-        public double kV = 0.0006;
-        public double kA = 0.0;
+        // feedforward parameters (in tick units)
+        public double kS = 0.8650558679933429;
+        public double kV = 0.00038604853726298784;
+        public double kA = 0.0001;
         //DON'T leave above as 0! Causes an error with field-centric (stops working after few seconds)
 
         // path profile parameters (in inches)
